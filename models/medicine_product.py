@@ -20,6 +20,49 @@ class MedicineProduct(models.Model):
         help='Manufacturer or brand name'
     )
     
+    generic_name = fields.Char(
+        string='Generic Name',
+        tracking=True,
+        help='Generic/scientific name of the medicine'
+    )
+    
+    barcode = fields.Char(
+        string='Barcode/SKU',
+        tracking=True,
+        help='Barcode or Stock Keeping Unit for scanning'
+    )
+    
+    active_ingredient = fields.Char(
+        string='Active Ingredient',
+        tracking=True,
+        help='Main active pharmaceutical ingredient'
+    )
+    
+    strength = fields.Char(
+        string='Strength/Dosage',
+        tracking=True,
+        help='Strength or dosage (e.g., 500mg, 250mg/5ml)'
+    )
+    
+    dosage_form = fields.Selection(
+        string='Dosage Form',
+        selection=[
+            ('tablet', 'Tablet'),
+            ('capsule', 'Capsule'),
+            ('syrup', 'Syrup/Suspension'),
+            ('injection', 'Injection'),
+            ('cream', 'Cream/Ointment'),
+            ('drops', 'Drops'),
+            ('inhaler', 'Inhaler'),
+            ('patch', 'Patch'),
+            ('suppository', 'Suppository'),
+            ('powder', 'Powder'),
+            ('other', 'Other'),
+        ],
+        tracking=True,
+        help='Form in which medicine is administered'
+    )
+    
     description = fields.Text(
         string='Description',
         help='Detailed description, uses, dosage information, etc.'
@@ -33,10 +76,44 @@ class MedicineProduct(models.Model):
         help='Price per unit in Kenyan Shillings (KES)'
     )
     
+    # Regulatory & Safety Fields
+    requires_prescription = fields.Boolean(
+        string='Requires Prescription',
+        default=False,
+        tracking=True,
+        help='Check if this is a prescription-only medicine (POM)'
+    )
+    
+    is_controlled_substance = fields.Boolean(
+        string='Controlled Substance',
+        default=False,
+        tracking=True,
+        help='Narcotic or controlled drug requiring special register'
+    )
+    
+    ppb_registration = fields.Char(
+        string='PPB Registration No.',
+        tracking=True,
+        help='Pharmacy and Poisons Board (Kenya) registration number'
+    )
+    
+    storage_condition = fields.Selection(
+        string='Storage Condition',
+        selection=[
+            ('room_temp', 'Room Temperature (15-25°C)'),
+            ('cool', 'Cool Place (8-15°C)'),
+            ('refrigerated', 'Refrigerated (2-8°C)'),
+            ('frozen', 'Frozen (Below 0°C)'),
+            ('controlled', 'Controlled Room Temperature'),
+        ],
+        default='room_temp',
+        help='Required storage conditions'
+    )
+    
     expiry_date = fields.Date(
         string='Expiry Date',
         tracking=True,
-        help='Medicine expiry date'
+        help='Medicine expiry date (will be replaced by batch tracking)'
     )
     
     quantity_in_stock = fields.Integer(
@@ -81,6 +158,18 @@ class MedicineProduct(models.Model):
         string='Low Stock Alert Level',
         default=10,
         help='Alert when stock falls below this quantity'
+    )
+    
+    reorder_level = fields.Integer(
+        string='Reorder Level',
+        default=20,
+        help='Reorder when stock reaches this level'
+    )
+    
+    maximum_stock_level = fields.Integer(
+        string='Maximum Stock Level',
+        default=500,
+        help='Maximum stock to maintain'
     )
     
     is_low_stock = fields.Boolean(

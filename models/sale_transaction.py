@@ -99,18 +99,70 @@ class SaleTransaction(models.Model):
         help='Calculated discount amount'
     )
     
+    # Tax Fields (16% VAT for Kenya)
+    vat_rate = fields.Float(
+        string='VAT Rate %',
+        default=16.0,
+        digits=(5, 2),
+        help='Value Added Tax rate (Kenya: 16%)'
+    )
+    
+    vat_amount = fields.Float(
+        string='VAT Amount (KES)',
+        compute='_compute_vat_amount',
+        store=True,
+        digits=(12, 2),
+        help='Calculated VAT amount'
+    )
+    
+    amount_before_vat = fields.Float(
+        string='Amount Before VAT (KES)',
+        compute='_compute_amount_before_vat',
+        store=True,
+        digits=(12, 2),
+        help='Amount excluding VAT'
+    )
+    
     final_amount = fields.Float(
         string='Final Amount (KES)',
         compute='_compute_final_amount',
-        store=False,
+        store=True,
         digits=(12, 2),
-        help='Final amount after discount'
+        help='Final amount after discount and VAT'
+    )
+    
+    # Prescription & Approval Fields
+    prescription_id = fields.Many2one(
+        comodel_name='medicine.prescription',
+        string='Prescription',
+        help='Linked prescription for prescription-only medicines'
+    )
+    
+    batch_id = fields.Many2one(
+        comodel_name='medicine.batch',
+        string='Batch/Lot',
+        help='Batch from which medicine was dispensed'
+    )
+    
+    pharmacist_id = fields.Many2one(
+        comodel_name='res.users',
+        string='Verified By Pharmacist',
+        help='Pharmacist who verified the sale'
+    )
+    
+    requires_approval = fields.Boolean(
+        string='Requires Pharmacist Approval',
+        compute='_compute_requires_approval',
+        store=False,
+        help='Based on whether medicine requires prescription'
     )
     
     state = fields.Selection(
         string='Status',
         selection=[
             ('draft', 'Draft'),
+            ('pending_approval', 'Pending Approval'),
+            ('approved', 'Approved'),
             ('completed', 'Completed'),
             ('cancelled', 'Cancelled'),
         ],
@@ -132,10 +184,31 @@ class SaleTransaction(models.Model):
             record.discount_amount = (record.total_amount * record.discount_percent) / 100
     
     @api.depends('total_amount', 'discount_amount')
-    def _compute_final_amount(self):
-        """Calculate final amount after discount"""
+    def _compute_amount_before_vat(self):
+        """Calculate amount before VAT (after discount)"""
         for record in self:
-            record.final_amount = record.total_amount - record.discount_amount
+            record.amount_before_vat = record.total_amount - record.discount_amount
+    
+    @api.depends('amount_before_vat', 'vat_rate')
+    def _compute_vat_amount(self):
+        """Calculate VAT amount"""
+        for record in self:
+            record.vat_amount = (record.amount_before_vat * record.vat_rate) / 100
+    
+    @api.depends('amount_before_vat', 'vat_amount')
+    def _compute_final_amount(self):
+        """Calculate final amount (after discount + VAT)"""
+        for record in self:
+            record.final_amount = record.amount_before_vat + record.vat_amount
+    
+    @api.depends('medicine_id')
+    def _compute_requires_approval(self):
+        """Check if medicine requires pharmacist approval"""
+        for record in self:
+            record.requires_approval = (
+                record.medicine_id.requires_prescription or
+                record.medicine_id.is_controlled_substance
+            )
     
     @api.model_create_multi
     def create(self, vals_list):
@@ -148,7 +221,21 @@ class SaleTransaction(models.Model):
     def action_complete_sale(self):
         """Complete sale and reduce stock"""
         for record in self:
-            if record.state == 'draft':
+            # Check if requires approval but not approved yet
+            if record.requires_approval and record.state not in ['approved', 'completed']:
+                raise UserError(
+                    'This medicine requires pharmacist approval before dispensing! '
+                    'Please get approval first.'
+                )
+            
+            if record.state in ['draft', 'approved']:
+                # Check prescription requirement
+                if record.medicine_id.requires_prescription and not record.prescription_id:
+                    raise UserError(
+                        f'{record.medicine_id.name} requires a prescription! '
+                        'Please attach a valid prescription.'
+                    )
+                
                 # Check if sufficient stock
                 if record.medicine_id.quantity_in_stock < record.quantity_sold:
                     raise UserError(
@@ -156,11 +243,44 @@ class SaleTransaction(models.Model):
                         f'Requested: {record.quantity_sold}'
                     )
                 
+                # Update batch quantity if batch selected
+                if record.batch_id:
+                    if record.batch_id.quantity < record.quantity_sold:
+                        raise UserError(
+                            f'Insufficient quantity in batch {record.batch_id.name}! '
+                            f'Available: {record.batch_id.quantity}, Requested: {record.quantity_sold}'
+                        )
+                    record.batch_id.quantity -= record.quantity_sold
+                
                 # Reduce stock
                 record.medicine_id.quantity_in_stock -= record.quantity_sold
                 
+                # Link prescription as dispensed
+                if record.prescription_id:
+                    record.prescription_id.action_dispense()
+                    record.prescription_id.sale_transaction_id = record.id
+                
                 # Mark as completed
                 record.state = 'completed'
+    
+    def action_request_approval(self):
+        """Request pharmacist approval"""
+        for record in self:
+            if record.state == 'draft':
+                record.state = 'pending_approval'
+    
+    def action_approve(self):
+        """Approve sale (pharmacist action)"""
+        for record in self:
+            if record.state == 'pending_approval':
+                record.pharmacist_id = self.env.user
+                record.state = 'approved'
+    
+    def action_reject(self):
+        """Reject sale approval"""
+        for record in self:
+            if record.state == 'pending_approval':
+                record.state = 'draft'
     
     def action_cancel_sale(self):
         """Cancel the sale"""
@@ -168,11 +288,16 @@ class SaleTransaction(models.Model):
             if record.state == 'completed':
                 # Restore stock if transaction was completed
                 record.medicine_id.quantity_in_stock += record.quantity_sold
+                
+                # Restore batch quantity
+                if record.batch_id:
+                    record.batch_id.quantity += record.quantity_sold
             
             record.state = 'cancelled'
     
     def action_set_to_draft(self):
         """Reset to draft state"""
         for record in self:
-            if record.state == 'cancelled':
+            if record.state in ['cancelled', 'pending_approval']:
                 record.state = 'draft'
+                record.pharmacist_id = False

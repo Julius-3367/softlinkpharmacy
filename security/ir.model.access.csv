@@ -3,6 +3,10 @@ access_medicine_product_admin,medicine.product admin,model_medicine_product,base
 access_medicine_product_user,medicine.product user,model_medicine_product,base.group_user,1,0,0,0
 access_medicine_supplier_admin,medicine.supplier admin,model_medicine_supplier,base.group_erp_manager,1,1,1,1
 access_medicine_supplier_user,medicine.supplier user,model_medicine_supplier,base.group_user,1,0,0,0
+access_medicine_batch_admin,medicine.batch admin,model_medicine_batch,base.group_erp_manager,1,1,1,1
+access_medicine_batch_user,medicine.batch user,model_medicine_batch,base.group_user,1,1,1,0
+access_prescription_admin,medicine.prescription admin,model_medicine_prescription,base.group_erp_manager,1,1,1,1
+access_prescription_user,medicine.prescription user,model_medicine_prescription,base.group_user,1,1,1,0
 access_sale_transaction_admin,sale.transaction admin,model_sale_transaction,base.group_erp_manager,1,1,1,1
 access_sale_transaction_user,sale.transaction user,model_sale_transaction,base.group_user,1,1,1,0
 access_sale_wizard_user,sale.wizard user,model_sale_wizard,base.group_user,1,1,1,1

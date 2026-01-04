@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Prescription List View -->
+    <record id="view_prescription_list" model="ir.ui.view">
+        <field name="name">medicine.prescription.list</field>
+        <field name="model">medicine.prescription</field>
+        <field name="arch" type="xml">
+            <list string="Prescriptions" decoration-success="state=='dispensed'" decoration-info="state=='verified'" decoration-muted="state=='cancelled'">
+                <field name="name"/>
+                <field name="prescription_date"/>
+                <field name="patient_name"/>
+                <field name="doctor_name"/>
+                <field name="medicine_id"/>
+                <field name="quantity_prescribed"/>
+                <field name="state" widget="badge" decoration-success="state=='dispensed'" decoration-info="state=='verified'" decoration-warning="state=='new'" decoration-danger="state=='cancelled'"/>
+                <field name="is_dispensed" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Prescription Form View -->
+    <record id="view_prescription_form" model="ir.ui.view">
+        <field name="name">medicine.prescription.form</field>
+        <field name="model">medicine.prescription</field>
+        <field name="arch" type="xml">
+            <form string="Medical Prescription">
+                <header>
+                    <button name="action_verify" string="Verify" type="object" invisible="state != 'new'" class="btn-primary"/>
+                    <button name="action_dispense" string="Mark as Dispensed" type="object" invisible="state != 'verified'" class="btn-success"/>
+                    <button name="action_cancel" string="Cancel" type="object" invisible="state in ['dispensed', 'cancelled']" class="btn-warning"/>
+                    <field name="state" widget="statusbar" statusbar_visible="new,verified,dispensed"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="toggle_active" type="object" class="oe_stat_button" icon="fa-archive">
+                            <field name="active" widget="boolean_button" options='{"terminology": "archive"}'/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <label for="name" string="Prescription Number"/>
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Prescription Details">
+                            <field name="prescription_date"/>
+                            <field name="medicine_id"/>
+                            <field name="quantity_prescribed"/>
+                            <field name="duration_days"/>
+                        </group>
+                        <group string="Dispensing Status">
+                            <field name="is_dispensed"/>
+                            <field name="dispensed_date" invisible="not is_dispensed"/>
+                            <field name="dispensed_by" invisible="not is_dispensed"/>
+                            <field name="sale_transaction_id" invisible="not is_dispensed"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Patient Information">
+                            <field name="patient_name"/>
+                            <field name="patient_age"/>
+                            <field name="patient_gender"/>
+                            <field name="patient_phone"/>
+                            <field name="patient_address"/>
+                        </group>
+                        <group string="Doctor Information">
+                            <field name="doctor_name"/>
+                            <field name="doctor_license"/>
+                            <field name="doctor_phone"/>
+                            <field name="doctor_facility"/>
+                        </group>
+                    </group>
+                    <group string="Dosage Instructions">
+                        <field name="dosage_instructions" nolabel="1" placeholder="e.g., 1 tablet twice daily after meals"/>
+                    </group>
+                    <group string="Diagnosis">
+                        <field name="diagnosis" nolabel="1" placeholder="Medical condition or diagnosis..."/>
+                    </group>
+                    <group string="Special Instructions">
+                        <field name="special_instructions" nolabel="1" placeholder="Any warnings or special instructions..."/>
+                    </group>
+                    <group string="Prescription Documents">
+                        <field name="attachment_ids" widget="many2many_binary" nolabel="1"/>
+                    </group>
+                    <group string="Notes">
+                        <field name="notes" nolabel="1" placeholder="Additional notes..."/>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- Prescription Action -->
+    <record id="action_prescription" model="ir.actions.act_window">
+        <field name="name">Prescriptions</field>
+        <field name="res_model">medicine.prescription</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your first prescription!
+            </p>
+            <p>
+                Manage medical prescriptions for prescription-only medicines
+                and controlled substances.
+            </p>
+        </field>
+    </record>
+
+</odoo>

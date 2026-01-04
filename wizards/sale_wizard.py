@@ -50,6 +50,38 @@ class SaleWizard(models.TransientModel):
         help='Discount percentage to apply'
     )
     
+    vat_rate = fields.Float(
+        string='VAT Rate %',
+        default=16.0,
+        digits=(5, 2),
+        help='Value Added Tax rate (Kenya: 16%)'
+    )
+    
+    prescription_id = fields.Many2one(
+        comodel_name='medicine.prescription',
+        string='Prescription',
+        help='Attach prescription if medicine requires it'
+    )
+    
+    batch_id = fields.Many2one(
+        comodel_name='medicine.batch',
+        string='Batch/Lot',
+        domain="[('medicine_id', '=', medicine_id), ('quantity', '>', 0), ('state', '=', 'active')]",
+        help='Select batch to dispense from (FEFO recommended)'
+    )
+    
+    requires_prescription = fields.Boolean(
+        string='Requires Prescription',
+        related='medicine_id.requires_prescription',
+        help='Medicine requires prescription'
+    )
+    
+    requires_approval = fields.Boolean(
+        string='Requires Pharmacist Approval',
+        compute='_compute_requires_approval',
+        help='Medicine requires pharmacist approval'
+    )
+    
     notes = fields.Text(
         string='Notes',
         help='Additional notes about this sale'
@@ -69,11 +101,25 @@ class SaleWizard(models.TransientModel):
         help='Total before discount'
     )
     
+    amount_before_vat = fields.Float(
+        string='Amount Before VAT (KES)',
+        compute='_compute_amount_before_vat',
+        store=False,
+        help='Amount after discount, before VAT'
+    )
+    
+    vat_amount = fields.Float(
+        string='VAT Amount (KES)',
+        compute='_compute_vat_amount',
+        store=False,
+        help='Calculated VAT amount'
+    )
+    
     final_amount = fields.Float(
         string='Final Amount (KES)',
         compute='_compute_final_amount',
         store=False,
-        help='Total after discount'
+        help='Total after discount and VAT'
     )
     
     available_stock = fields.Integer(
@@ -99,11 +145,35 @@ class SaleWizard(models.TransientModel):
             record.total_amount = record.quantity_sold * record.unit_price
     
     @api.depends('total_amount', 'discount_percent')
-    def _compute_final_amount(self):
-        """Calculate final amount after discount"""
+    def _compute_amount_before_vat(self):
+        """Calculate amount before VAT (after discount)"""
         for record in self:
             discount = (record.total_amount * record.discount_percent) / 100
-            record.final_amount = record.total_amount - discount
+            record.amount_before_vat = record.total_amount - discount
+    
+    @api.depends('amount_before_vat', 'vat_rate')
+    def _compute_vat_amount(self):
+        """Calculate VAT amount"""
+        for record in self:
+            record.vat_amount = (record.amount_before_vat * record.vat_rate) / 100
+    
+    @api.depends('amount_before_vat', 'vat_amount')
+    def _compute_final_amount(self):
+        """Calculate final amount after discount and VAT"""
+        for record in self:
+            record.final_amount = record.amount_before_vat + record.vat_amount
+    
+    @api.depends('medicine_id')
+    def _compute_requires_approval(self):
+        """Check if requires pharmacist approval"""
+        for record in self:
+            if record.medicine_id:
+                record.requires_approval = (
+                    record.medicine_id.requires_prescription or
+                    record.medicine_id.is_controlled_substance
+                )
+            else:
+                record.requires_approval = False
     
     @api.depends('medicine_id')
     def _compute_available_stock(self):
@@ -121,7 +191,7 @@ class SaleWizard(models.TransientModel):
             self.quantity_sold = 1
     
     def action_confirm_sale(self):
-        """Create sale transaction and reduce stock"""
+        """Create sale transaction"""
         self.ensure_one()
         
         # Validation
@@ -137,12 +207,31 @@ class SaleWizard(models.TransientModel):
                 f'Requested: {self.quantity_sold}'
             )
         
-        # Check if medicine is expired
-        from datetime import date
-        if self.medicine_id.expiry_date and self.medicine_id.expiry_date < date.today():
+        # Check prescription requirement
+        if self.medicine_id.requires_prescription and not self.prescription_id:
             raise ValidationError(
-                f'Cannot sell expired medicine! Expiry date: {self.medicine_id.expiry_date}'
+                f'{self.medicine_id.name} requires a prescription! Please attach one.'
             )
+        
+        # Check batch if selected
+        if self.batch_id:
+            if self.batch_id.quantity < self.quantity_sold:
+                raise ValidationError(
+                    f'Insufficient quantity in batch {self.batch_id.name}! '
+                    f'Available: {self.batch_id.quantity}'
+                )
+            if self.batch_id.is_expired:
+                raise ValidationError(
+                    f'Cannot dispense from expired batch! Expiry: {self.batch_id.expiry_date}'
+                )
+        
+        # Check if medicine is expired (if no batch tracking)
+        if not self.batch_id:
+            from datetime import date
+            if self.medicine_id.expiry_date and self.medicine_id.expiry_date < date.today():
+                raise ValidationError(
+                    f'Cannot sell expired medicine! Expiry date: {self.medicine_id.expiry_date}'
+                )
         
         # Create sale transaction
         sale_transaction = self.env['sale.transaction'].create({
@@ -153,11 +242,20 @@ class SaleWizard(models.TransientModel):
             'customer_phone': self.customer_phone,
             'payment_method': self.payment_method,
             'discount_percent': self.discount_percent,
+            'vat_rate': self.vat_rate,
+            'prescription_id': self.prescription_id.id if self.prescription_id else False,
+            'batch_id': self.batch_id.id if self.batch_id else False,
             'notes': self.notes,
         })
         
-        # Automatically complete the sale and reduce stock
-        sale_transaction.action_complete_sale()
+        # If requires approval, set to pending
+        if self.requires_approval:
+            sale_transaction.action_request_approval()
+            message = 'Sale created and sent for pharmacist approval.'
+        else:
+            # Automatically complete the sale
+            sale_transaction.action_complete_sale()
+            message = 'Sale completed successfully!'
         
         # Return action to view the created transaction
         return {
@@ -166,5 +264,5 @@ class SaleWizard(models.TransientModel):
             'view_mode': 'form',
             'res_id': sale_transaction.id,
             'target': 'current',
-            'context': {'readonly': True},
+            'context': {'message': message},
         }

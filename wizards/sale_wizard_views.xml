@@ -11,12 +11,31 @@
                         <field name="medicine_id" domain="[('active', '=', True)]" />
                         <field name="unit_price" readonly="1" />
                         <field name="available_stock" readonly="1" />
+                        <field name="requires_prescription" invisible="1"/>
+                        <field name="requires_approval" invisible="1"/>
                     </group>
                     <group string="Sale Information">
                         <field name="quantity_sold" />
                         <field name="total_amount" readonly="1" />
                         <field name="discount_percent" />
-                        <field name="final_amount" readonly="1" />
+                        <field name="vat_rate"/>
+                    </group>
+                </group>
+                <group string="Prescription and Batch" invisible="not requires_prescription and not batch_id">
+                    <group>
+                        <field name="prescription_id" invisible="not requires_prescription" required="requires_prescription" options="{'no_create_edit': True}"/>
+                    </group>
+                    <group>
+                        <field name="batch_id" options="{'no_create': True}"/>
+                    </group>
+                </group>
+                <group string="Pricing Breakdown" class="oe_read_only">
+                    <group>
+                        <field name="amount_before_vat" readonly="1"/>
+                        <field name="vat_amount" readonly="1"/>
+                    </group>
+                    <group>
+                        <field name="final_amount" readonly="1" class="oe_subtotal_footer_separator"/>
                     </group>
                 </group>
                 <group string="Customer Details">
@@ -29,8 +48,11 @@
                     </group>
                 </group>
                 <group string="Notes">
-                    <field name="notes" nolabel="1" />
+                    <field name="notes" nolabel="1" placeholder="Additional notes..."/>
                 </group>
+                <div class="alert alert-warning" role="alert" invisible="not requires_approval">
+                    <strong>Notice:</strong> This medicine requires pharmacist approval before dispensing.
+                </div>
                 <footer>
                     <button name="action_confirm_sale" type="object" string="Complete Sale" 
                             class="btn-primary" />

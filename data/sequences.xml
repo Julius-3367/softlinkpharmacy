@@ -9,4 +9,14 @@
         <field name="number_next">1</field>
         <field name="implementation">standard</field>
     </record>
+    
+    <!-- Sequence for Prescriptions -->
+    <record id="seq_prescription" model="ir.sequence">
+        <field name="name">Prescription Sequence</field>
+        <field name="code">medicine.prescription</field>
+        <field name="prefix">RX/</field>
+        <field name="padding">6</field>
+        <field name="number_next">1</field>
+        <field name="implementation">standard</field>
+    </record>
 </odoo>

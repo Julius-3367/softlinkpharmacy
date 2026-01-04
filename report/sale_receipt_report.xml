@@ -95,7 +95,15 @@
                                                 <td>Discount (<span t-esc="'%.1f' % o.discount_percent"/>%):</td>
                                                 <td class="text-right">- KES <span t-esc="'%.2f' % o.discount_amount"/></td>
                                             </tr>
-                                            <tr style="border-top: 1px solid #000; font-size: 16px;">
+                                            <tr>
+                                                <td>Amount Before VAT:</td>
+                                                <td class="text-right">KES <span t-esc="'%.2f' % o.amount_before_vat"/></td>
+                                            </tr>
+                                            <tr>
+                                                <td>VAT (<span t-esc="'%.1f' % o.vat_rate"/>%):</td>
+                                                <td class="text-right">KES <span t-esc="'%.2f' % o.vat_amount"/></td>
+                                            </tr>
+                                            <tr style="border-top: 2px solid #000; font-size: 16px;">
                                                 <td><strong>TOTAL:</strong></td>
                                                 <td class="text-right"><strong>KES <span t-esc="'%.2f' % o.final_amount"/></strong></td>
                                             </tr>
@@ -103,6 +111,16 @@
                                     </td>
                                 </tr>
                             </table>
+                        </div>
+                        
+                        <!-- Batch & Prescription Info -->
+                        <div t-if="o.batch_id or o.prescription_id" style="margin-top: 15px; padding: 10px; background-color: #e9ecef; border-radius: 5px; font-size: 12px;">
+                            <span t-if="o.batch_id">
+                                <strong>Batch/Lot:</strong> <span t-field="o.batch_id.name"/> (Exp: <span t-field="o.batch_id.expiry_date"/>)<br/>
+                            </span>
+                            <span t-if="o.prescription_id">
+                                <strong>Prescription:</strong> <span t-field="o.prescription_id.name"/> - Dr. <span t-field="o.prescription_id.doctor_name"/>
+                            </span>
                         </div>
 
                         <!-- Payment Info -->
