@@ -27,6 +27,8 @@
                 <header>
                     <button name="action_complete_sale" type="object" string="Complete Sale" 
                             class="oe_highlight" invisible="state != 'draft'" />
+                    <button name="%(action_report_sale_receipt)d" type="action" string="Print Receipt" 
+                            class="btn-primary" icon="fa-print" invisible="state != 'completed'" />
                     <button name="action_cancel_sale" type="object" string="Cancel" invisible="state not in ['draft', 'completed']" />
                     <button name="action_set_to_draft" type="object" string="Back to Draft" invisible="state != 'cancelled'" />
                     <field name="state" widget="statusbar" statusbar_visible="draft,completed,cancelled" />

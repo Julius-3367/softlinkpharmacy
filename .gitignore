@@ -98,3 +98,11 @@ run_kenyan_test.py
 TEST_RESULTS.txt
 INSTALLATION_SUMMARY.txt
 QUICK_START.txt
+
+__pycache__/
+*.pyc
+.env
+*.log
+.idea/
+.vscode/
+.odoo/

@@ -35,6 +35,9 @@
         # Wizards (before menus that reference them)
         'wizards/sale_wizard_views.xml',
         
+        # Reports
+        'report/sale_receipt_report.xml',
+        
         # Menus (after all views and wizards)
         'views/menu_views.xml',
     ],

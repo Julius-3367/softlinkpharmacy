@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Receipt Report Action -->
+    <record id="action_report_sale_receipt" model="ir.actions.report">
+        <field name="name">Sale Receipt</field>
+        <field name="model">sale.transaction</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">softlinkpharmacy.report_sale_receipt</field>
+        <field name="report_file">softlinkpharmacy.report_sale_receipt</field>
+        <field name="binding_model_id" ref="model_sale_transaction"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <!-- Receipt Template -->
+    <template id="report_sale_receipt">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <!-- Header -->
+                        <div class="text-center" style="border-bottom: 2px solid #000; padding-bottom: 10px; margin-bottom: 20px;">
+                            <h2 style="margin: 0;">SOFTLINK PHARMACY</h2>
+                            <p style="margin: 5px 0;">Sale Receipt</p>
+                            <p style="margin: 0; font-size: 12px;">Serving Kenya with Quality Healthcare</p>
+                        </div>
+
+                        <!-- Receipt Info -->
+                        <div style="margin-bottom: 20px;">
+                            <table style="width: 100%; font-size: 14px;">
+                                <tr>
+                                    <td style="width: 50%;">
+                                        <strong>Receipt No:</strong> <span t-field="o.name"/>
+                                    </td>
+                                    <td style="width: 50%; text-align: right;">
+                                        <strong>Date:</strong> <span t-field="o.sale_date"/>
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+
+                        <!-- Customer Info -->
+                        <div style="margin-bottom: 20px; padding: 10px; background-color: #f5f5f5; border-radius: 5px;">
+                            <strong>Customer Details</strong><br/>
+                            <span t-if="o.customer_name">
+                                Name: <span t-field="o.customer_name"/><br/>
+                            </span>
+                            <span t-if="o.customer_phone">
+                                Phone: <span t-field="o.customer_phone"/>
+                            </span>
+                        </div>
+
+                        <!-- Sale Items -->
+                        <table class="table table-sm" style="margin-bottom: 20px;">
+                            <thead style="background-color: #e9ecef;">
+                                <tr>
+                                    <th>Medicine</th>
+                                    <th class="text-right">Qty</th>
+                                    <th class="text-right">Unit Price</th>
+                                    <th class="text-right">Amount</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>
+                                        <strong t-field="o.medicine_id.name"/><br/>
+                                        <span t-if="o.medicine_id.brand" style="font-size: 12px; color: #666;">
+                                            Brand: <span t-field="o.medicine_id.brand"/>
+                                        </span>
+                                    </td>
+                                    <td class="text-right">
+                                        <span t-field="o.quantity_sold"/>
+                                    </td>
+                                    <td class="text-right">
+                                        KES <span t-esc="'%.2f' % o.unit_price"/>
+                                    </td>
+                                    <td class="text-right">
+                                        <strong>KES <span t-esc="'%.2f' % o.total_amount"/></strong>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <!-- Totals -->
+                        <div style="margin-top: 30px; border-top: 2px solid #000; padding-top: 10px;">
+                            <table style="width: 100%; font-size: 14px;">
+                                <tr>
+                                    <td style="width: 70%;"></td>
+                                    <td style="width: 30%;">
+                                        <table style="width: 100%;">
+                                            <tr>
+                                                <td><strong>Subtotal:</strong></td>
+                                                <td class="text-right">KES <span t-esc="'%.2f' % o.total_amount"/></td>
+                                            </tr>
+                                            <tr t-if="o.discount_percent > 0">
+                                                <td>Discount (<span t-esc="'%.1f' % o.discount_percent"/>%):</td>
+                                                <td class="text-right">- KES <span t-esc="'%.2f' % o.discount_amount"/></td>
+                                            </tr>
+                                            <tr style="border-top: 1px solid #000; font-size: 16px;">
+                                                <td><strong>TOTAL:</strong></td>
+                                                <td class="text-right"><strong>KES <span t-esc="'%.2f' % o.final_amount"/></strong></td>
+                                            </tr>
+                                        </table>
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+
+                        <!-- Payment Info -->
+                        <div style="margin-top: 20px; padding: 10px; background-color: #f5f5f5; border-radius: 5px;">
+                            <strong>Payment Method:</strong>
+                            <span t-if="o.payment_method == 'cash'">Cash</span>
+                            <span t-if="o.payment_method == 'mpesa'">M-Pesa</span>
+                            <span t-if="o.payment_method == 'card'">Card/Bank</span>
+                            <span t-if="o.payment_method == 'credit'">Credit Account</span>
+                        </div>
+
+                        <!-- Notes -->
+                        <div t-if="o.notes" style="margin-top: 20px; font-size: 12px;">
+                            <strong>Notes:</strong><br/>
+                            <span t-field="o.notes"/>
+                        </div>
+
+                        <!-- Footer -->
+                        <div style="margin-top: 40px; text-align: center; font-size: 12px; color: #666; border-top: 1px dashed #ccc; padding-top: 20px;">
+                            <p>Thank you for your business!</p>
+                            <p>Get well soon!</p>
+                            <p style="font-size: 10px; margin-top: 10px;">
+                                This is a computer-generated receipt and does not require a signature.<br/>
+                                For queries, contact: +254 XXX XXX XXX
+                            </p>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>
