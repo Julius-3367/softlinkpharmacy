@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    
+    <!-- Dashboard Action -->
+    <record id="action_pharmacy_dashboard" model="ir.actions.client">
+        <field name="name">Pharmacy Dashboard</field>
+        <field name="tag">pharmacy_dashboard</field>
+        <field name="target">current</field>
+    </record>
+
+    <!-- Dashboard Menu Item -->
+    <menuitem 
+        id="menu_pharmacy_dashboard" 
+        name="Dashboard" 
+        parent="menu_softlink_pharmacy_root" 
+        action="action_pharmacy_dashboard" 
+        sequence="1"/>
+
+</odoo>

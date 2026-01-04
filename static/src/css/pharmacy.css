@@ -1,0 +1,272 @@
+/* Pharmacy Dashboard Styles */
+
+.pharmacy_dashboard {
+    padding: 20px;
+    background: #f5f7fa;
+    min-height: 100vh;
+}
+
+.dashboard_header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #e0e6ed;
+}
+
+.dashboard_header h2 {
+    margin: 0;
+    color: #2c3e50;
+    font-weight: 600;
+}
+
+.dashboard_loading {
+    text-align: center;
+    padding: 100px 20px;
+    color: #7f8c8d;
+}
+
+.dashboard_loading i {
+    color: #3498db;
+    margin-bottom: 20px;
+}
+
+/* Stats Grid */
+.stats_grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.stat_card {
+    background: white;
+    border-radius: 8px;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.stat_card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+}
+
+.stat_icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 20px;
+}
+
+.stat_primary .stat_icon {
+    background: #e3f2fd;
+    color: #1976d2;
+}
+
+.stat_success .stat_icon {
+    background: #e8f5e9;
+    color: #388e3c;
+}
+
+.stat_info .stat_icon {
+    background: #e1f5fe;
+    color: #0288d1;
+}
+
+.stat_warning .stat_icon {
+    background: #fff3e0;
+    color: #f57c00;
+}
+
+.stat_danger .stat_icon {
+    background: #ffebee;
+    color: #d32f2f;
+}
+
+.stat_purple .stat_icon {
+    background: #f3e5f5;
+    color: #7b1fa2;
+}
+
+.stat_info h3 {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 700;
+    color: #2c3e50;
+}
+
+.stat_info p {
+    margin: 5px 0 0;
+    color: #7f8c8d;
+    font-size: 14px;
+}
+
+.stat_info small {
+    color: #95a5a6;
+    font-size: 12px;
+}
+
+/* Charts Row */
+.charts_row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.chart_card {
+    background: white;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.chart_card h4 {
+    margin: 0 0 20px;
+    color: #2c3e50;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.chart_card canvas {
+    width: 100% !important;
+    height: auto !important;
+}
+
+/* Alerts Row */
+.alerts_row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 20px;
+}
+
+.alert_card {
+    background: white;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.alert_card h4 {
+    margin: 0 0 15px;
+    color: #2c3e50;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.alert_list {
+    max-height: 250px;
+    overflow-y: auto;
+}
+
+.alert_item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px;
+    border-bottom: 1px solid #ecf0f1;
+}
+
+.alert_item:last-child {
+    border-bottom: none;
+}
+
+.alert_name {
+    color: #34495e;
+    font-size: 14px;
+}
+
+/* Enhanced Sale Wizard */
+.o_sale_wizard {
+    max-width: 600px;
+}
+
+.medicine_search_input {
+    font-size: 16px;
+    padding: 12px;
+}
+
+.medicine_suggestions {
+    position: absolute;
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    z-index: 1000;
+    max-height: 300px;
+    overflow-y: auto;
+    width: 100%;
+}
+
+.medicine_suggestion_item {
+    padding: 12px;
+    cursor: pointer;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.medicine_suggestion_item:hover {
+    background: #f8f9fa;
+}
+
+.medicine_suggestion_item:last-child {
+    border-bottom: none;
+}
+
+/* Stock indicators */
+.stock_indicator {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.stock_high {
+    background: #d4edda;
+    color: #155724;
+}
+
+.stock_medium {
+    background: #fff3cd;
+    color: #856404;
+}
+
+.stock_low {
+    background: #f8d7da;
+    color: #721c24;
+}
+
+/* Prescription badge */
+.prescription_required {
+    background: #fff3cd;
+    border: 1px solid #ffc107;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    color: #856404;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .stats_grid,
+    .charts_row,
+    .alerts_row {
+        grid-template-columns: 1fr;
+    }
+    
+    .dashboard_header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .dashboard_header button {
+        margin-top: 10px;
+    }
+}

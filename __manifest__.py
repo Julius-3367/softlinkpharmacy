@@ -24,6 +24,7 @@
     'depends': [
         'base',
         'mail',
+        'web',
     ],
     'data': [
         # Security
@@ -44,9 +45,19 @@
         # Reports
         'report/sale_receipt_report.xml',
         
+        # Dashboard
+        'views/dashboard_views.xml',
+        
         # Menus (after all views and wizards)
         'views/menu_views.xml',
     ],
+    'assets': {
+        'web.assets_backend': [
+            'softlinkpharmacy/static/src/css/pharmacy.css',
+            'softlinkpharmacy/static/src/js/pharmacy_dashboard.js',
+            'softlinkpharmacy/static/src/xml/dashboard_template.xml',
+        ],
+    },
     'demo': [
         'data/demo_data.xml',
     ],
