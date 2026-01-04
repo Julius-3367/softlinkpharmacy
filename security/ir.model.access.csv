@@ -1,0 +1,9 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_medicine_product_admin,medicine.product admin,model_medicine_product,base.group_erp_manager,1,1,1,1
+access_medicine_product_user,medicine.product user,model_medicine_product,base.group_user,1,0,0,0
+access_medicine_supplier_admin,medicine.supplier admin,model_medicine_supplier,base.group_erp_manager,1,1,1,1
+access_medicine_supplier_user,medicine.supplier user,model_medicine_supplier,base.group_user,1,0,0,0
+access_sale_transaction_admin,sale.transaction admin,model_sale_transaction,base.group_erp_manager,1,1,1,1
+access_sale_transaction_user,sale.transaction user,model_sale_transaction,base.group_user,1,1,1,0
+access_sale_wizard_user,sale.wizard user,model_sale_wizard,base.group_user,1,1,1,1
+access_sale_wizard_admin,sale.wizard admin,model_sale_wizard,base.group_erp_manager,1,1,1,1

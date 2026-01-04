@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Sales Transaction Tree View -->
+    <record id="view_sale_transaction_tree" model="ir.ui.view">
+        <field name="name">sale.transaction.tree</field>
+        <field name="model">sale.transaction</field>
+        <field name="arch" type="xml">
+            <list string="Sales" sample="1">
+                <field name="name" />
+                <field name="medicine_id" />
+                <field name="quantity_sold" />
+                <field name="unit_price" />
+                <field name="total_amount" />
+                <field name="payment_method" />
+                <field name="sale_date" />
+                <field name="state" />
+            </list>
+        </field>
+    </record>
+    
+    <!-- Sales Transaction Form View -->
+    <record id="view_sale_transaction_form" model="ir.ui.view">
+        <field name="name">sale.transaction.form</field>
+        <field name="model">sale.transaction</field>
+        <field name="arch" type="xml">
+            <form string="Sale Transaction">
+                <header>
+                    <button name="action_complete_sale" type="object" string="Complete Sale" 
+                            class="oe_highlight" invisible="state != 'draft'" />
+                    <button name="action_cancel_sale" type="object" string="Cancel" invisible="state not in ['draft', 'completed']" />
+                    <button name="action_set_to_draft" type="object" string="Back to Draft" invisible="state != 'cancelled'" />
+                    <field name="state" widget="statusbar" statusbar_visible="draft,completed,cancelled" />
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1" />
+                        </h1>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <group string="Sale Details">
+                                <field name="sale_date" />
+                                <field name="medicine_id" />
+                                <field name="quantity_sold" />
+                                <field name="unit_price" />
+                                <field name="total_amount" readonly="1" />
+                            </group>
+                        </div>
+                        <div class="col-md-6">
+                            <group string="Discount">
+                                <field name="discount_percent" />
+                                <field name="discount_amount" readonly="1" />
+                                <field name="final_amount" readonly="1" />
+                            </group>
+                            <group string="Payment">
+                                <field name="payment_method" />
+                            </group>
+                        </div>
+                    </div>
+                    <group string="Customer Information">
+                        <field name="customer_name" />
+                        <field name="customer_phone" />
+                        <field name="notes" />
+                    </group>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers" />
+                    <field name="activity_ids" widget="mail_activity" />
+                    <field name="message_ids" widget="mail_thread" />
+                </div>
+            </form>
+        </field>
+    </record>
+    
+    <!-- Sales Transaction Search View -->
+    <record id="view_sale_transaction_search" model="ir.ui.view">
+        <field name="name">sale.transaction.search</field>
+        <field name="model">sale.transaction</field>
+        <field name="arch" type="xml">
+            <search string="Sales">
+                <field name="name" />
+                <field name="medicine_id" />
+                <field name="customer_name" />
+                <field name="customer_phone" />
+                <separator />
+                <filter name="draft" string="Draft" domain="[('state', '=', 'draft')]" />
+                <filter name="completed" string="Completed" domain="[('state', '=', 'completed')]" />
+                <filter name="cancelled" string="Cancelled" domain="[('state', '=', 'cancelled')]" />
+                <separator />
+                <filter name="today" string="Today" domain="[('sale_date', '>=', context_today().strftime('%Y-%m-%d')), ('sale_date', '&lt;', (context_today() + relativedelta(days=1)).strftime('%Y-%m-%d'))]" />
+                <separator />
+                <group expand="0" string="Group By">
+                    <filter name="group_by_state" string="Status" context="{'group_by': 'state'}" />
+                    <filter name="group_by_medicine" string="Medicine" context="{'group_by': 'medicine_id'}" />
+                    <filter name="group_by_payment" string="Payment Method" context="{'group_by': 'payment_method'}" />
+                    <filter name="group_by_date" string="Sale Date" context="{'group_by': 'sale_date:day'}" />
+                </group>
+            </search>
+        </field>
+    </record>
+    
+    <!-- Sales Transaction List Action -->
+    <record id="action_sale_transaction_list" model="ir.actions.act_window">
+        <field name="name">Sales History</field>
+        <field name="res_model">sale.transaction</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_sale_transaction_search" />
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No sales recorded yet. Register a new sale to get started.
+            </p>
+        </field>
+    </record>
+    
+    <!-- Low Stock Action -->
+    <record id="action_low_stock_medicines" model="ir.actions.act_window">
+        <field name="name">Low Stock Medicines</field>
+        <field name="res_model">medicine.product</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[]</field>
+        <field name="context">{}</field>
+    </record>
+    
+    <!-- Expiring Soon Action -->
+    <record id="action_expiring_soon_medicines" model="ir.actions.act_window">
+        <field name="name">Medicines Expiring Soon</field>
+        <field name="res_model">medicine.product</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[]</field>
+        <field name="context">{}</field>
+    </record>
+    
+    <!-- Main Menu: Softlink Pharmacy -->
+    <menuitem id="menu_softlink_pharmacy_root" 
+              name="Softlink Pharmacy" 
+              sequence="10" 
+              web_icon="softlinkpharmacy,static/description/icon.png" />
+    
+    <!-- Submenu: Medicines -->
+    <menuitem id="menu_medicines" 
+              name="Medicines" 
+              parent="menu_softlink_pharmacy_root" 
+              action="action_medicine_product" 
+              sequence="10" />
+    
+    <!-- Submenu: Suppliers -->
+    <menuitem id="menu_suppliers" 
+              name="Suppliers" 
+              parent="menu_softlink_pharmacy_root" 
+              action="action_medicine_supplier" 
+              sequence="20" />
+    
+    <!-- Submenu: Sales Transactions -->
+    <menuitem id="menu_sales" 
+              name="Sales" 
+              parent="menu_softlink_pharmacy_root" 
+              sequence="30" />
+    
+    <!-- Sub-submenu: Register Sale -->
+    <menuitem id="menu_sale_register" 
+              name="Register Sale" 
+              parent="menu_sales" 
+              action="action_sale_wizard" 
+              sequence="10" />
+    
+    <!-- Sub-submenu: View Sales -->
+    <menuitem id="menu_sale_list" 
+              name="Sales History" 
+              parent="menu_sales" 
+              action="action_sale_transaction_list" 
+              sequence="20" />
+    
+    <!-- Submenu: Inventory -->
+    <menuitem id="menu_inventory" 
+              name="Inventory" 
+              parent="menu_softlink_pharmacy_root" 
+              sequence="40" />
+    
+    <!-- Sub-submenu: Low Stock Medicines -->
+    <menuitem id="menu_low_stock" 
+              name="Low Stock Medicines" 
+              parent="menu_inventory" 
+              action="action_low_stock_medicines" 
+              sequence="10" />
+    
+    <!-- Sub-submenu: Expiring Soon -->
+    <menuitem id="menu_expiring_soon" 
+              name="Expiring Soon" 
+              parent="menu_inventory" 
+              action="action_expiring_soon_medicines" 
+              sequence="20" />
+</odoo>

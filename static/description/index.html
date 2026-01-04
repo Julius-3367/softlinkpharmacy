@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            padding: 40px;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        h1 {
+            color: #667eea;
+            font-size: 36px;
+            margin-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: #764ba2;
+            font-size: 24px;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+        .subtitle {
+            color: #666;
+            font-size: 18px;
+            margin-bottom: 30px;
+        }
+        .features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 20px 0;
+        }
+        .feature {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+        .feature h3 {
+            color: #667eea;
+            margin-top: 0;
+            font-size: 18px;
+        }
+        .feature p {
+            color: #555;
+            margin: 5px 0;
+            font-size: 14px;
+        }
+        .highlight {
+            background: #fff4e6;
+            border-left: 4px solid #ff9800;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        ul li:before {
+            content: "✓ ";
+            color: #667eea;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🏥 Softlink Pharmacy</h1>
+        <p class="subtitle">Complete Pharmacy Management for Kenyan Market</p>
+        
+        <div class="highlight">
+            <strong>Designed specifically for Kenyan pharmacies</strong> with KES pricing, M-Pesa support, and local conventions.
+        </div>
+        
+        <h2>Core Features</h2>
+        <div class="features">
+            <div class="feature">
+                <h3>💊 Medicine Management</h3>
+                <p>Track medicines with expiry dates, batch numbers, pricing in KES, and automatic stock calculations.</p>
+            </div>
+            
+            <div class="feature">
+                <h3>👥 Supplier Management</h3>
+                <p>Manage suppliers with contact info, payment terms, lead times, and purchase statistics.</p>
+            </div>
+            
+            <div class="feature">
+                <h3>💰 Sales Tracking</h3>
+                <p>Register sales with automatic stock reduction, discounts, and multiple payment methods (Cash, M-Pesa, Card).</p>
+            </div>
+            
+            <div class="feature">
+                <h3>📊 Inventory Control</h3>
+                <p>Monitor low stock, expiring medicines, and total stock value in real-time.</p>
+            </div>
+        </div>
+        
+        <h2>Key Highlights</h2>
+        <ul>
+            <li>Quick sale registration wizard with validation</li>
+            <li>Automatic stock reduction on sale completion</li>
+            <li>Expiry date tracking with automatic calculations</li>
+            <li>Low stock alerts configurable per medicine</li>
+            <li>Support for Kenyan phone format (+254xxx)</li>
+            <li>M-Pesa payment method support</li>
+            <li>Discount management system</li>
+            <li>Demo data included for quick testing</li>
+            <li>Complete security and access control</li>
+            <li>Mobile-friendly interface</li>
+        </ul>
+        
+        <h2>Installation</h2>
+        <p>1. Install the module from Apps menu</p>
+        <p>2. Access via <strong>Softlink Pharmacy</strong> main menu</p>
+        <p>3. Start adding medicines, suppliers, and register sales!</p>
+        
+        <h2>Support</h2>
+        <p>Version: 18.0.1.0.0 for Odoo 18 Community Edition</p>
+        <p>Developed by: Softlink Solutions</p>
+    </div>
+</body>
+</html>

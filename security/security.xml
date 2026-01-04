@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Record Rule for Medicine Products - Admin Access -->
+    <record id="medicine_product_rule_admin" model="ir.rule">
+        <field name="name">Medicine Product Admin Access</field>
+        <field name="model_id" ref="model_medicine_product" />
+        <field name="groups" eval="[(4, ref('base.group_erp_manager'))]" />
+        <field name="perm_read" eval="True" />
+        <field name="perm_write" eval="True" />
+        <field name="perm_create" eval="True" />
+        <field name="perm_unlink" eval="True" />
+        <field name="domain_force">[(1, '=', 1)]</field>
+    </record>
+    
+    <!-- Record Rule for Medicine Suppliers - Admin Access -->
+    <record id="medicine_supplier_rule_admin" model="ir.rule">
+        <field name="name">Medicine Supplier Admin Access</field>
+        <field name="model_id" ref="model_medicine_supplier" />
+        <field name="groups" eval="[(4, ref('base.group_erp_manager'))]" />
+        <field name="perm_read" eval="True" />
+        <field name="perm_write" eval="True" />
+        <field name="perm_create" eval="True" />
+        <field name="perm_unlink" eval="True" />
+        <field name="domain_force">[(1, '=', 1)]</field>
+    </record>
+    
+    <!-- Record Rule for Sale Transactions - Admin Access -->
+    <record id="sale_transaction_rule_admin" model="ir.rule">
+        <field name="name">Sale Transaction Admin Access</field>
+        <field name="model_id" ref="model_sale_transaction" />
+        <field name="groups" eval="[(4, ref('base.group_erp_manager'))]" />
+        <field name="perm_read" eval="True" />
+        <field name="perm_write" eval="True" />
+        <field name="perm_create" eval="True" />
+        <field name="perm_unlink" eval="True" />
+        <field name="domain_force">[(1, '=', 1)]</field>
+    </record>
+    
+    <!-- Record Rule for Pharmacy Users - Read Access -->
+    <record id="medicine_product_rule_user" model="ir.rule">
+        <field name="name">Medicine Product User Read Access</field>
+        <field name="model_id" ref="model_medicine_product" />
+        <field name="groups" eval="[(4, ref('base.group_user'))]" />
+        <field name="perm_read" eval="True" />
+        <field name="perm_write" eval="False" />
+        <field name="perm_create" eval="False" />
+        <field name="perm_unlink" eval="False" />
+        <field name="domain_force">[(1, '=', 1)]</field>
+    </record>
+    
+    <record id="medicine_supplier_rule_user" model="ir.rule">
+        <field name="name">Medicine Supplier User Read Access</field>
+        <field name="model_id" ref="model_medicine_supplier" />
+        <field name="groups" eval="[(4, ref('base.group_user'))]" />
+        <field name="perm_read" eval="True" />
+        <field name="perm_write" eval="False" />
+        <field name="perm_create" eval="False" />
+        <field name="perm_unlink" eval="False" />
+        <field name="domain_force">[(1, '=', 1)]</field>
+    </record>
+    
+    <!-- Record Rule for Sale Cashier - Create and Read -->
+    <record id="sale_transaction_rule_cashier" model="ir.rule">
+        <field name="name">Sale Transaction Cashier Access</field>
+        <field name="model_id" ref="model_sale_transaction" />
+        <field name="groups" eval="[(4, ref('base.group_user'))]" />
+        <field name="perm_read" eval="True" />
+        <field name="perm_write" eval="True" />
+        <field name="perm_create" eval="True" />
+        <field name="perm_unlink" eval="False" />
+        <field name="domain_force">[(1, '=', 1)]</field>
+    </record>
+</odoo>

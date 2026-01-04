@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Demo Suppliers -->
+    <record id="supplier_Kenya_Pharma" model="medicine.supplier">
+        <field name="name">Kenya Pharmaceutical Distributors Ltd</field>
+        <field name="contact_person">John Kipchoge</field>
+        <field name="phone">+254712345678</field>
+        <field name="email">contact@kenyapharm.co.ke</field>
+        <field name="city">Nairobi</field>
+        <field name="country">Kenya</field>
+        <field name="address">P.O. Box 1234, Industrial Area, Nairobi</field>
+        <field name="website">www.kenyapharm.co.ke</field>
+        <field name="payment_terms">Net 30</field>
+        <field name="lead_time_days">3</field>
+        <field name="active">True</field>
+        <field name="notes">Reliable supplier with good pricing</field>
+    </record>
+    
+    <record id="supplier_East_Africa_Med" model="medicine.supplier">
+        <field name="name">East Africa Medical Supplies</field>
+        <field name="contact_person">Grace Muthoni</field>
+        <field name="phone">+254723456789</field>
+        <field name="email">sales@eameds.com</field>
+        <field name="city">Mombasa</field>
+        <field name="country">Kenya</field>
+        <field name="address">Kipevu Road, Port Reitz, Mombasa</field>
+        <field name="website">www.eameds.com</field>
+        <field name="payment_terms">Cash on Delivery</field>
+        <field name="lead_time_days">5</field>
+        <field name="active">True</field>
+        <field name="notes">Good for bulk orders</field>
+    </record>
+    
+    <record id="supplier_City_Pharmacy" model="medicine.supplier">
+        <field name="name">City Pharmacy Wholesalers</field>
+        <field name="contact_person">David Ochieng</field>
+        <field name="phone">+254734567890</field>
+        <field name="email">wholesale@citypharm.co.ke</field>
+        <field name="city">Kisumu</field>
+        <field name="country">Kenya</field>
+        <field name="address">Jomo Kenyatta Avenue, Kisumu</field>
+        <field name="payment_terms">Net 15</field>
+        <field name="lead_time_days">2</field>
+        <field name="active">True</field>
+        <field name="notes">Fast delivery available</field>
+    </record>
+    
+    <!-- Demo Medicines -->
+    <record id="medicine_Paracetamol" model="medicine.product">
+        <field name="name">Paracetamol</field>
+        <field name="brand">Panadol</field>
+        <field name="supplier_id" ref="supplier_Kenya_Pharma" />
+        <field name="description">Pain reliever and fever reducer. Dosage: 500mg tablets. Use for mild to moderate pain and fever. Take every 4-6 hours, maximum 4 doses daily.</field>
+        <field name="price">45.00</field>
+        <field name="quantity_in_stock">150</field>
+        <field name="batch_number">BATCH-20251201</field>
+        <field name="manufacturing_date">2024-12-01</field>
+        <field name="expiry_date">2027-12-01</field>
+        <field name="low_stock_alert">20</field>
+        <field name="active">True</field>
+    </record>
+    
+    <record id="medicine_Amoxicillin" model="medicine.product">
+        <field name="name">Amoxicillin</field>
+        <field name="brand">Amoxil</field>
+        <field name="supplier_id" ref="supplier_East_Africa_Med" />
+        <field name="description">Antibiotic for bacterial infections. Dosage: 500mg capsules. For respiratory, urinary tract, and ear infections. Take as prescribed.</field>
+        <field name="price">120.00</field>
+        <field name="quantity_in_stock">80</field>
+        <field name="batch_number">BATCH-20251015</field>
+        <field name="manufacturing_date">2024-10-15</field>
+        <field name="expiry_date">2026-10-15</field>
+        <field name="low_stock_alert">15</field>
+        <field name="active">True</field>
+    </record>
+    
+    <record id="medicine_Ibuprofen" model="medicine.product">
+        <field name="name">Ibuprofen</field>
+        <field name="brand">Brufen</field>
+        <field name="supplier_id" ref="supplier_City_Pharmacy" />
+        <field name="description">Anti-inflammatory pain reliever. Dosage: 400mg tablets. For pain, inflammation, and fever. Take with food. Maximum 3 doses daily.</field>
+        <field name="price">55.00</field>
+        <field name="quantity_in_stock">200</field>
+        <field name="batch_number">BATCH-20251110</field>
+        <field name="manufacturing_date">2024-11-10</field>
+        <field name="expiry_date">2027-11-10</field>
+        <field name="low_stock_alert">25</field>
+        <field name="active">True</field>
+    </record>
+    
+    <record id="medicine_Lisinopril" model="medicine.product">
+        <field name="name">Lisinopril</field>
+        <field name="brand">Zestril</field>
+        <field name="supplier_id" ref="supplier_Kenya_Pharma" />
+        <field name="description">ACE inhibitor for high blood pressure. Dosage: 10mg tablets. For hypertension management. Take daily as prescribed.</field>
+        <field name="price">95.00</field>
+        <field name="quantity_in_stock">45</field>
+        <field name="batch_number">BATCH-20250920</field>
+        <field name="manufacturing_date">2024-09-20</field>
+        <field name="expiry_date">2026-09-20</field>
+        <field name="low_stock_alert">10</field>
+        <field name="active">True</field>
+    </record>
+    
+    <record id="medicine_Metformin" model="medicine.product">
+        <field name="name">Metformin</field>
+        <field name="brand">Glucophage</field>
+        <field name="supplier_id" ref="supplier_East_Africa_Med" />
+        <field name="description">Diabetes management medication. Dosage: 500mg tablets. For Type 2 diabetes control. Take with meals.</field>
+        <field name="price">85.00</field>
+        <field name="quantity_in_stock">120</field>
+        <field name="batch_number">BATCH-20251025</field>
+        <field name="manufacturing_date">2024-10-25</field>
+        <field name="expiry_date">2027-10-25</field>
+        <field name="low_stock_alert">20</field>
+        <field name="active">True</field>
+    </record>
+    
+    <record id="medicine_Vitamin_C" model="medicine.product">
+        <field name="name">Vitamin C</field>
+        <field name="brand">Cevit</field>
+        <field name="supplier_id" ref="supplier_City_Pharmacy" />
+        <field name="description">Immune system booster. Dosage: 500mg effervescent tablets. For vitamin C supplementation. Dissolve in water before drinking.</field>
+        <field name="price">35.00</field>
+        <field name="quantity_in_stock">300</field>
+        <field name="batch_number">BATCH-20251205</field>
+        <field name="manufacturing_date">2024-12-05</field>
+        <field name="expiry_date">2027-12-05</field>
+        <field name="low_stock_alert">50</field>
+        <field name="active">True</field>
+    </record>
+    
+    <!-- Demo Sales -->
+    <record id="sale_1" model="sale.transaction">
+        <field name="medicine_id" ref="medicine_Paracetamol" />
+        <field name="quantity_sold">5</field>
+        <field name="unit_price">45.00</field>
+        <field name="customer_name">Jane Wambua</field>
+        <field name="customer_phone">+254701234567</field>
+        <field name="payment_method">cash</field>
+        <field name="discount_percent">5</field>
+        <field name="notes">Regular customer</field>
+        <field name="state">completed</field>
+        <field name="name">SALE/000001</field>
+    </record>
+    
+    <record id="sale_2" model="sale.transaction">
+        <field name="medicine_id" ref="medicine_Ibuprofen" />
+        <field name="quantity_sold">3</field>
+        <field name="unit_price">55.00</field>
+        <field name="customer_name">Peter Kariuki</field>
+        <field name="customer_phone">+254712345670</field>
+        <field name="payment_method">mpesa</field>
+        <field name="discount_percent">0</field>
+        <field name="notes">Walk-in customer</field>
+        <field name="state">completed</field>
+        <field name="name">SALE/000002</field>
+    </record>
+</odoo>

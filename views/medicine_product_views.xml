@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Medicine Product Tree View -->
+    <record id="view_medicine_product_tree" model="ir.ui.view">
+        <field name="name">medicine.product.tree</field>
+        <field name="model">medicine.product</field>
+        <field name="arch" type="xml">
+            <list string="Medicines" sample="1">
+                <field name="name" />
+                <field name="brand" />
+                <field name="price" />
+                <field name="quantity_in_stock" />
+                <field name="expiry_date" />
+                <field name="is_expired" />
+                <field name="is_low_stock" />
+                <field name="total_value" />
+            </list>
+        </field>
+    </record>
+    
+    <!-- Medicine Product Form View -->
+    <record id="view_medicine_product_form" model="ir.ui.view">
+        <field name="name">medicine.product.form</field>
+        <field name="model">medicine.product</field>
+        <field name="arch" type="xml">
+            <form string="Medicine">
+                <header>
+                    <button name="action_view_sales" type="object" class="oe_highlight" string="View Sales" icon="fa-shopping-cart" />
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" placeholder="Medicine Name" />
+                        </h1>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <group string="Basic Information">
+                                <field name="brand" />
+                                <field name="description" widget="html" />
+                                <field name="supplier_id" />
+                            </group>
+                            <group string="Pricing and Stock">
+                                <field name="price" />
+                                <field name="quantity_in_stock" />
+                                <field name="low_stock_alert" />
+                                <field name="total_value" readonly="1" />
+                            </group>
+                        </div>
+                        <div class="col-md-6">
+                            <group string="Dates and Batch">
+                                <field name="manufacturing_date" />
+                                <field name="expiry_date" />
+                                <field name="days_until_expiry" readonly="1" />
+                                <field name="batch_number" />
+                            </group>
+                            <group string="Status">
+                                <field name="is_expired" readonly="1" />
+                                <field name="is_low_stock" readonly="1" />
+                                <field name="active" />
+                            </group>
+                        </div>
+                    </div>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers" />
+                    <field name="activity_ids" widget="mail_activity" />
+                    <field name="message_ids" widget="mail_thread" />
+                </div>
+            </form>
+        </field>
+    </record>
+    
+    <!-- Medicine Product Search View -->
+    <record id="view_medicine_product_search" model="ir.ui.view">
+        <field name="name">medicine.product.search</field>
+        <field name="model">medicine.product</field>
+        <field name="arch" type="xml">
+            <search string="Medicine">
+                <field name="name" string="Medicine Name" />
+                <field name="brand" />
+                <field name="supplier_id" />
+                <field name="batch_number" />
+                <separator />
+                <filter name="active" string="Active" domain="[('active', '=', True)]" />
+                <filter name="inactive" string="Inactive" domain="[('active', '=', False)]" />
+                <separator />
+                <group expand="0" string="Group By">
+                    <filter name="group_by_supplier" string="Supplier" context="{'group_by': 'supplier_id'}" />
+                    <filter name="group_by_brand" string="Brand" context="{'group_by': 'brand'}" />
+                    <filter name="group_by_expiry" string="Expiry Date" context="{'group_by': 'expiry_date'}" />
+                </group>
+            </search>
+        </field>
+    </record>
+    
+    <!-- Medicine Product Action -->
+    <record id="action_medicine_product" model="ir.actions.act_window">
+        <field name="name">Medicines</field>
+        <field name="res_model">medicine.product</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_medicine_product_search" />
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No medicines found. Create a new medicine to get started.
+            </p>
+        </field>
+    </record>
+</odoo>

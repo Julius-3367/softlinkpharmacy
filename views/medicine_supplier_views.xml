@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Medicine Supplier Tree View -->
+    <record id="view_medicine_supplier_tree" model="ir.ui.view">
+        <field name="name">medicine.supplier.tree</field>
+        <field name="model">medicine.supplier</field>
+        <field name="arch" type="xml">
+            <list string="Suppliers" sample="1">
+                <field name="name" />
+                <field name="city" />
+                <field name="phone" />
+                <field name="email" />
+                <field name="total_medicines" />
+                <field name="total_purchase_value" />
+                <field name="lead_time_days" />
+            </list>
+        </field>
+    </record>
+    
+    <!-- Medicine Supplier Form View -->
+    <record id="view_medicine_supplier_form" model="ir.ui.view">
+        <field name="name">medicine.supplier.form</field>
+        <field name="model">medicine.supplier</field>
+        <field name="arch" type="xml">
+            <form string="Supplier">
+                <header>
+                    <button name="action_view_medicines" type="object" class="oe_highlight" string="View Medicines" icon="fa-pills" />
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" placeholder="Supplier Name" />
+                        </h1>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <group string="Contact Information">
+                                <field name="contact_person" />
+                                <field name="phone" placeholder="+254..." />
+                                <field name="email" widget="email" />
+                                <field name="website" widget="url" />
+                            </group>
+                            <group string="Address">
+                                <field name="address" placeholder="Physical address..." />
+                                <field name="city" />
+                                <field name="country" />
+                            </group>
+                        </div>
+                        <div class="col-md-6">
+                            <group string="Business Terms">
+                                <field name="payment_terms" />
+                                <field name="lead_time_days" />
+                                <field name="rating" readonly="1" />
+                            </group>
+                            <group string="Statistics">
+                                <field name="total_medicines" readonly="1" />
+                                <field name="total_purchase_value" readonly="1" />
+                                <field name="active" />
+                            </group>
+                        </div>
+                    </div>
+                    <group string="Notes" colspan="4">
+                        <field name="notes" nolabel="1" />
+                    </group>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers" />
+                    <field name="activity_ids" widget="mail_activity" />
+                    <field name="message_ids" widget="mail_thread" />
+                </div>
+            </form>
+        </field>
+    </record>
+    
+    <!-- Medicine Supplier Search View -->
+    <record id="view_medicine_supplier_search" model="ir.ui.view">
+        <field name="name">medicine.supplier.search</field>
+        <field name="model">medicine.supplier</field>
+        <field name="arch" type="xml">
+            <search string="Supplier">
+                <field name="name" string="Supplier Name" />
+                <field name="city" />
+                <field name="contact_person" />
+                <field name="phone" />
+                <field name="email" />
+                <separator />
+                <filter name="active_suppliers" string="Active" domain="[('active', '=', True)]" />
+                <filter name="inactive_suppliers" string="Inactive" domain="[('active', '=', False)]" />
+                <separator />
+                <group expand="0" string="Group By">
+                    <filter name="group_by_city" string="City" context="{'group_by': 'city'}" />
+                    <filter name="group_by_country" string="Country" context="{'group_by': 'country'}" />
+                    <filter name="group_by_lead_time" string="Lead Time" context="{'group_by': 'lead_time_days'}" />
+                </group>
+            </search>
+        </field>
+    </record>
+    
+    <!-- Medicine Supplier Action -->
+    <record id="action_medicine_supplier" model="ir.actions.act_window">
+        <field name="name">Suppliers</field>
+        <field name="res_model">medicine.supplier</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_medicine_supplier_search" />
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No suppliers found. Add a new supplier to get started.
+            </p>
+        </field>
+    </record>
+</odoo>
